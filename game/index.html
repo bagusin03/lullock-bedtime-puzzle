@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lullock — the bedtime puzzle that dims you to sleep</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: #12162e;
+    color: #efeaf6;
+    font-family: Georgia, 'Times New Roman', serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  header { text-align: center; padding: 18px 16px 6px; }
+  h1 {
+    margin: 0;
+    font-weight: normal;
+    font-size: 34px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+  }
+  .subtitle {
+    margin: 6px 0 0;
+    color: #b9bdd8;
+    font-size: 15px;
+    font-style: italic;
+  }
+  #stage { position: relative; width: min(1280px, 100vw); }
+  canvas {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+  }
+  #breath-text {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 9%;
+    text-align: center;
+    font-size: 30px;
+    font-style: italic;
+    color: #f7efda;
+    text-shadow: 0 2px 18px rgba(0, 0, 0, 0.6);
+    pointer-events: none;
+  }
+  #goodnight {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    background: rgba(18, 22, 46, 0.72);
+    border: 1px solid rgba(239, 234, 246, 0.25);
+    border-radius: 18px;
+    padding: 26px 34px;
+  }
+  #goodnight p { margin: 0 0 16px; font-size: 20px; font-style: italic; }
+  button {
+    font-family: Georgia, serif;
+    font-size: 15px;
+    color: #efeaf6;
+    background: rgba(239, 234, 246, 0.12);
+    border: 1px solid rgba(239, 234, 246, 0.4);
+    border-radius: 999px;
+    padding: 9px 20px;
+    cursor: pointer;
+  }
+  button:hover { background: rgba(239, 234, 246, 0.22); }
+  #hud {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 12px 16px 4px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  #hint { font-size: 16px; font-style: italic; color: #d8d4e8; }
+  .ring-dot {
+    width: 13px;
+    height: 13px;
+    border-radius: 50%;
+    border: 1px solid #b9bdd8;
+    background: transparent;
+    display: inline-block;
+  }
+  .ring-dot.settled { background: #e8d5a0; border-color: #e8d5a0; }
+  #controls { display: flex; gap: 10px; padding: 10px 0 18px; }
+  #keys-note { color: #8d93b5; font-size: 13px; text-align: center; padding: 0 16px 20px; }
+  #selftest { display: none; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Lullock</h1>
+  <p class="subtitle">the bedtime puzzle that dims you to sleep</p>
+</header>
+<div id="stage">
+  <canvas id="scene" width="1280" height="720"></canvas>
+  <div id="breath-text" aria-live="polite"></div>
+  <div id="goodnight" hidden>
+    <p>Goodnight. Lullock will keep the light low.</p>
+    <button id="begin-again" type="button">Begin again, slowly</button>
+  </div>
+</div>
+<div id="hud">
+  <span class="ring-dot" title="first ring"></span>
+  <span class="ring-dot" title="second ring"></span>
+  <span class="ring-dot" title="third ring"></span>
+  <span id="hint" role="status">Turn a ring slowly until its gap rests on the beam above the moon.</span>
+</div>
+<div id="controls">
+  <button id="sound-toggle" type="button">Sound: on</button>
+</div>
+<p id="keys-note">Click a ring, then drag it gently around the moon — or press 1, 2, 3 to choose a ring and ← → to turn it. No score. No timer. Just the slow turning, until sleep.</p>
+<div id="selftest"></div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
